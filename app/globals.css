@@ -5,19 +5,21 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --ink: 255 255 255;
-    --copy: 228 228 231;
-    --soft: 212 212 216;
-    --subtle: 113 113 122;
-    --quiet: 82 82 91;
-    --faint: 63 63 70;
-    --surface: 12 10 9;
-    --raised: 28 25 23;
-    --outline: 41 37 36;
-    --outline-strong: 68 64 60;
-    --outline-hover: 87 83 78;
-    --background: 20 14% 4%;
-    --foreground: 0 0% 98%;
+    --ink: 255 243 215;
+    --copy: 226 215 190;
+    --soft: 188 179 158;
+    --subtle: 150 142 125;
+    --quiet: 92 87 76;
+    --faint: 73 68 59;
+    --surface: 16 13 10;
+    --raised: 28 25 20;
+    --outline: 30 27 22;
+    --outline-strong: 40 36 31;
+    --outline-hover: 64 59 51;
+    --brand: 244 63 94;
+    --brand-hover: 251 113 133;
+    --background: 30 23% 5%;
+    --foreground: 42 100% 92%;
     --card: 24 10% 10%;
     --card-foreground: 0 0% 98%;
     --popover: 24 10% 10%;
@@ -32,8 +34,8 @@
     --accent-foreground: 0 0% 98%;
     --destructive: 0 63% 31%;
     --destructive-foreground: 0 0% 98%;
-    --border: 24 6% 18%;
-    --input: 24 6% 18%;
+    --border: 38 15% 10%;
+    --input: 38 15% 10%;
     --ring: 350 89% 60%;
     --radius: 0.5rem;
   }
@@ -51,6 +53,8 @@
     --outline: 214 211 209;
     --outline-strong: 214 211 209;
     --outline-hover: 168 162 158;
+    --brand: 244 63 94;
+    --brand-hover: 251 113 133;
     --background: 44 87% 94.12%;
     --foreground: 240 6% 10%;
     --card: 43 64% 91.18%;
@@ -80,7 +84,7 @@
   }
 
   ::selection {
-    background: rgb(244 63 94 / 0.28);
+    background: rgb(var(--brand) / 0.28);
     color: rgb(var(--ink));
   }
 }
@@ -90,18 +94,6 @@
     position: relative;
     isolation: isolate;
     background: rgb(var(--surface));
-  }
-
-  .ambient-grid {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.25;
-    background-image:
-      linear-gradient(rgb(120 113 108 / 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(120 113 108 / 0.08) 1px, transparent 1px);
-    background-size: 44px 44px;
   }
 
   .terminal-header {
@@ -119,12 +111,8 @@
     animation: status-pulse 2.5s ease-in-out infinite;
   }
 
-  .terminal-nav {
-    @apply hidden items-center gap-4 sm:flex;
-  }
-
   .theme-toggle {
-    @apply fixed z-30 hidden h-11 w-11 items-center justify-center rounded-lg border border-outline bg-surface text-subtle shadow-lg shadow-black/10 transition-colors hover:bg-raised hover:text-rose-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface sm:flex;
+    @apply fixed z-30 hidden h-11 w-11 items-center justify-center rounded-lg border border-outline bg-surface text-subtle shadow-lg shadow-black/10 transition-colors hover:bg-raised hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface sm:flex;
     left: max(1rem, env(safe-area-inset-left));
     bottom: calc(1rem + env(safe-area-inset-bottom));
   }
@@ -138,16 +126,22 @@
     display: block;
   }
 
-  .terminal-nav a {
-    @apply text-subtle transition-colors hover:text-ink;
-  }
-
-  .terminal-nav a span {
-    @apply mr-1 text-[10px] text-rose-500/70;
-  }
-
   .system-readout {
-    @apply fixed bottom-4 right-4 z-30 font-mono text-[10px] leading-4;
+    @apply fixed bottom-4 right-4 z-30 px-3 py-2 font-mono text-[10px] leading-4;
+  }
+
+  .system-readout::before,
+  .system-readout::after {
+    content: "";
+    @apply absolute inset-y-0 w-1.5 border-y border-outline-strong;
+  }
+
+  .system-readout::before {
+    @apply left-0 border-l;
+  }
+
+  .system-readout::after {
+    @apply right-0 border-r;
   }
 
   .terminal-section {
@@ -180,7 +174,7 @@
   }
 
   .terminal-link {
-    @apply text-rose-500 underline decoration-rose-500/0 underline-offset-4 transition-all hover:text-rose-400 hover:decoration-rose-500/60;
+    @apply text-brand underline decoration-brand/0 underline-offset-4 transition-all hover:text-brand-hover hover:decoration-brand/60;
   }
 
   .terminal-list {
@@ -230,7 +224,7 @@
   }
 
   .project-list a:hover strong {
-    @apply text-rose-400;
+    @apply text-brand-hover;
   }
 
   .project-arrow {
@@ -238,7 +232,7 @@
   }
 
   .project-list a:hover .project-arrow {
-    @apply -translate-y-0.5 translate-x-0.5 text-rose-500;
+    @apply -translate-y-0.5 translate-x-0.5 text-brand;
   }
 
   .terminal-footer {
@@ -246,7 +240,7 @@
   }
 
   .terminal-footer > a {
-    @apply text-quiet transition-colors hover:text-rose-500;
+    @apply text-quiet transition-colors hover:text-brand;
   }
 
 }

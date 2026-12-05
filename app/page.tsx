@@ -21,17 +21,9 @@ function CompanyLogo({ name, whiteBackground = false }: { name: string; whiteBac
   );
 }
 
-const navItems = [
-  { href: "#about", label: "about" },
-  { href: "#now", label: "now" },
-  { href: "#work", label: "work" },
-  { href: "#projects", label: "projects" },
-];
-
 export default function Home() {
   return (
     <div className="site-shell min-h-screen text-ink">
-      <div className="ambient-grid" aria-hidden="true" />
 
       <aside className="system-readout hidden xl:block" aria-label="System information">
         <UptimeCounter />
@@ -44,15 +36,6 @@ export default function Home() {
           <span className="text-soft">~</span>
           <span className="text-faint">%</span>
         </a>
-
-        <nav className="terminal-nav" aria-label="Page sections">
-          {navItems.map((item, index) => (
-            <a key={item.href} href={item.href}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              {item.label}
-            </a>
-          ))}
-        </nav>
       </header>
 
       <ThemeToggle />
@@ -86,7 +69,7 @@ export default function Home() {
         </section>
 
         <section id="work" className="terminal-section scroll-mt-24">
-          <h2 className="command-heading"><span aria-hidden="true">~$</span> grep <span className="text-rose-500">&quot;work&quot;</span> *</h2>
+          <h2 className="command-heading"><span aria-hidden="true">~$</span> grep <span className="text-brand">&quot;work&quot;</span> *</h2>
           <p className="section-intro">I&apos;ve <strong>previously</strong> been a <em>(in order of recency)</em>:</p>
           <ul className="terminal-list work-list">
             <li>
@@ -105,7 +88,7 @@ export default function Home() {
         </section>
 
         <section id="projects" className="terminal-section scroll-mt-24">
-          <h2 className="command-heading"><span aria-hidden="true">~$</span> grep <span className="text-rose-500">&quot;projects&quot;</span> *</h2>
+          <h2 className="command-heading"><span aria-hidden="true">~$</span> grep <span className="text-brand">&quot;projects&quot;</span> *</h2>
           <p className="section-intro">A few fun <strong>projects</strong> I&apos;ve worked on:</p>
           <ul className="project-list">
             <li>

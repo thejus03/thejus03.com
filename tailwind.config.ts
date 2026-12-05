@@ -22,6 +22,10 @@ const config: Config = {
             outline: 'rgb(var(--outline) / <alpha-value>)',
             'outline-strong': 'rgb(var(--outline-strong) / <alpha-value>)',
             'outline-hover': 'rgb(var(--outline-hover) / <alpha-value>)',
+            brand: {
+                DEFAULT: 'rgb(var(--brand) / <alpha-value>)',
+                hover: 'rgb(var(--brand-hover) / <alpha-value>)',
+            },
             background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

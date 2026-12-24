@@ -99,7 +99,7 @@ export default function Home() {
             </li>
             <li>
               <a href="https://tracktern.com" target="_blank" rel="noopener noreferrer">
-                <span><strong>TrackTern</strong><small>Platform for tracking internships, used by 800+ users</small></span>
+                <span><strong>TrackTern</strong><small>Platform for tracking internships, used by 1.1k users</small></span>
                 <ArrowUpRight className="project-arrow" size={24} strokeWidth={1} aria-hidden="true" />
               </a>
             </li>

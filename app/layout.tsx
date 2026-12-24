@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 // import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import BlockCursor from "./components/BlockCursor";
 import { Roboto_Mono, Space_Grotesk } from "next/font/google";
 
 const robotoMono = Roboto_Mono({
@@ -38,6 +39,7 @@ export default function RootLayout({
         className={`${robotoMono.className} ${spaceGrotesk.variable} antialiased`}
       >
         {children}
+        <BlockCursor />
       </body>
     </html>
   );

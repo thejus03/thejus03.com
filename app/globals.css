@@ -243,49 +243,15 @@
     @apply text-quiet transition-colors hover:text-brand;
   }
 
-  /* data-cursor is only set once a mouse moves, so the native cursor is the fallback. */
-  [data-cursor],
-  [data-cursor] * {
-    cursor: none !important;
-  }
-
-  .block-cursor,
-  .cursor-highlight {
-    @apply pointer-events-none fixed left-0 top-0 z-50 opacity-0;
-  }
-
-  [data-cursor] .block-cursor,
-  [data-cursor="link"] .cursor-highlight {
-    opacity: 1;
-  }
-
-  .block-cursor > span {
-    @apply absolute block h-5 w-2.5 -translate-x-1/2 -translate-y-1/2;
-    background: rgb(var(--ink));
-    transition: width 120ms ease-out, background-color 120ms ease-out, scale 100ms ease-out;
-  }
-
-  [data-cursor="text"] .block-cursor > span,
-  [data-cursor="link"] .block-cursor > span {
-    width: 2px;
-  }
-
-  [data-cursor="link"] .block-cursor > span {
-    background: rgb(var(--brand));
-  }
-
-  .block-cursor[data-idle] > span {
-    animation: cursor-blink 1s step-end infinite;
-  }
-
-  .block-cursor[data-pressed] > span {
-    scale: 0.7;
-  }
-
-  .cursor-highlight {
-    @apply rounded-sm;
-    background: rgb(var(--brand) / 0.18);
-    transition: transform 160ms ease-out, width 160ms ease-out, height 160ms ease-out, opacity 120ms ease-out;
+  @media (hover: hover) {
+    a:hover,
+    .project-list a:hover {
+      @apply rounded-sm;
+      background: rgb(var(--brand) / 0.18);
+      box-shadow: 0 0 0 4px rgb(var(--brand) / 0.18);
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
   }
 }
 
@@ -294,16 +260,7 @@
   50% { opacity: 1; }
 }
 
-@keyframes cursor-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .status-dot { animation: none; }
-  .block-cursor[data-idle] > span { animation: none; }
-  .block-cursor > span,
-  .cursor-highlight { transition: none !important; }
-  .block-cursor[data-pressed] > span { scale: none; }
 }
